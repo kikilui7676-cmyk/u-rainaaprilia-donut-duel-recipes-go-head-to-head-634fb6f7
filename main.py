@@ -1,35 +1,27 @@
-"""Donut Duel entry: tangzhong donuts with two glazes.
-
-Writes the recipe, byte-for-byte identical on every run, to
-$MAKEFUN_OUTPUT_DIR/entry.txt (current directory if unset).
-"""
+"""Write the fluffy donut recipe entry to entry.txt."""
 
 import os
+from pathlib import Path
 
-ENTRY = """PILLOW TANGZHONG DONUTS, TWO GLAZES — makes 12 rings + holes
-Tangzhong: 25g bread flour + 125g whole milk.
-Dough: 325g bread flour, 45g sugar, 6g fine salt, 7g instant yeast, 1 large egg (50g, room temp), 60g whole milk, 40g soft unsalted butter, 1 tsp vanilla.
-Vanilla glaze (6): 90g icing sugar, 18g milk, 1/2 tsp vanilla, pinch of salt.
-Chocolate glaze (6): 80g icing sugar, 15g cocoa, 22g milk, 10g melted butter, pinch of salt.
-Plus 1.5L neutral oil for frying.
-1) Whisk tangzhong in a small pan over medium heat 2-3 min to a thick paste that leaves trails. Cool 10 min to lukewarm (under 40C, so it won't kill the yeast).
-2) Mix dough flour, sugar, salt, yeast. Add tangzhong, egg, milk, vanilla; knead 3 min, knead in butter, then 6-7 min more until smooth, elastic, slightly tacky. Cover, rise 60-75 min until doubled.
-3) Roll on a floured bench to 1.2cm thick. Cut 7.5cm rings with 3cm holes, re-rolling scraps once. On floured parchment squares, cover and proof 30-40 min until puffy; a fingertip dent springs back slowly, leaving a slight mark.
-4) Heat oil in a wide heavy pot to 170-175C (a dough scrap sizzles steadily, gold in ~1 min). Fry 3-4 at a time, 60-75 seconds per side, pale gold with a white ring; holes 30 seconds per side. Drain on a rack 2 min; let oil recover between batches.
-5) Whisk glazes to a slow ribbon off the spoon. Dip tops of warm (not hot) donuts, twist, let excess drip. Rest 10 min until glossy and just set. Best within 4 hours; sealed leftovers stay pillowy next day."""
+LINES = [
+    "FLUFFY DONUTS — 1 KG HIGH-PROTEIN FLOUR (about 40)",
+    "Dough: 1,000g high-protein flour, 11g instant yeast, 120g sugar, 40g milk powder, 2 eggs (100g), 500ml lukewarm milk (35°C), 15g salt, 120g soft butter.",
+    "Mix flour, yeast, sugar, milk powder, eggs and milk; knead 5 min. Add salt and butter; knead 10–12 min until smooth, elastic, windowpane-thin. Cover, proof 60 min until doubled. Divide into 40 pieces (48g), roll balls, rest 10 min, poke and stretch a hole in each. Proof 30–40 min until puffy, slowly springing back when touched. Fry at 170–175°C, 60–90 sec per side, until golden; drain on a rack.",
+    "Vanilla glaze: whisk 200g icing sugar, 3–4 tbsp milk, 1 tsp vanilla. Chocolate glaze: melt 150g dark chocolate, 80ml warm milk, 1 tbsp butter. Dip warm donuts; let set.",
+    "No-fail: steady oil heat + no crowding = non-greasy; full but not over-proof = maximum rise; no extra flour + airtight storage = lasting softness. Expect a pillowy, buttery crumb and a pale ring.",
+]
 
 
-def output_path():
-    """Entry goes to $MAKEFUN_OUTPUT_DIR, falling back to the cwd."""
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.getcwd()
-    os.makedirs(out_dir, exist_ok=True)
-    return os.path.join(out_dir, "entry.txt")
+def entry_text() -> str:
+    """Join the recipe lines in baking order."""
+    return "\n".join(LINES)
 
 
-def main():
-    # Bytes, not text mode: no platform newline translation, ever.
-    with open(output_path(), "wb") as fh:
-        fh.write((ENTRY + "\n").encode("utf-8"))
+def main() -> None:
+    """Write entry.txt under MAKEFUN_OUTPUT_DIR, else the cwd."""
+    target = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or os.getcwd())
+    target.mkdir(parents=True, exist_ok=True)
+    (target / "entry.txt").write_text(entry_text() + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
