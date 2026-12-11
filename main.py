@@ -1,27 +1,36 @@
-"""Write the fluffy donut recipe entry to entry.txt."""
-
 import os
-from pathlib import Path
 
-LINES = [
-    "FLUFFY DONUTS — 1 KG HIGH-PROTEIN FLOUR (about 40)",
-    "Dough: 1,000g high-protein flour, 11g instant yeast, 120g sugar, 40g milk powder, 2 eggs (100g), 500ml lukewarm milk (35°C), 15g salt, 120g soft butter.",
-    "Mix flour, yeast, sugar, milk powder, eggs and milk; knead 5 min. Add salt and butter; knead 10–12 min until smooth, elastic, windowpane-thin. Cover, proof 60 min until doubled. Divide into 40 pieces (48g), roll balls, rest 10 min, poke and stretch a hole in each. Proof 30–40 min until puffy, slowly springing back when touched. Fry at 170–175°C, 60–90 sec per side, until golden; drain on a rack.",
-    "Vanilla glaze: whisk 200g icing sugar, 3–4 tbsp milk, 1 tsp vanilla. Chocolate glaze: melt 150g dark chocolate, 80ml warm milk, 1 tbsp butter. Dip warm donuts; let set.",
-    "No-fail: steady oil heat + no crowding = non-greasy; full but not over-proof = maximum rise; no extra flour + airtight storage = lasting softness. Expect a pillowy, buttery crumb and a pale ring.",
-]
+HEAD = (
+    "Pillow Tangzhong Donuts, Vanilla Glaze (12)\n"
+    "Tangzhong: whisk 20g bread flour + 100ml milk over medium heat to 65C/149F, "
+    "thick like pudding, 3-4 min; cool 5 min. This paste keeps donuts cloud-soft for days.\n"
+)
+DOUGH = (
+    "Dough: 300g bread flour, 40g sugar, 5g instant yeast, 5g salt, "
+    "120ml warm milk (38C/100F), 1 egg (50g), 40g soft butter, all the tangzhong. "
+    "Knead 10-12 min until smooth, elastic, slightly tacky. Cover, proof 60 min until doubled.\n"
+    "Roll on floured surface 1.5cm thick. Cut 8cm rings with 3cm holes. "
+    "On floured parchment squares, cover, proof 30-40 min until puffy and light.\n"
+)
+FRY = (
+    "Heat 1L neutral oil to 175C/350F in a heavy pot. Fry 3-4 at a time "
+    "(crowding drops heat, donuts turn greasy), 60-75 seconds per side, "
+    "deep golden with a pale ring in the middle. Drain on rack 5 min.\n"
+)
+GLAZE = (
+    "Glaze: whisk 200g powdered sugar, 60ml milk, 5ml vanilla, pinch salt, "
+    "pourable like honey. Dip warm, not hot, donuts; drip off excess, "
+    "set 10 min till glossy. Crisp shell, pillowy crumb, vanilla shine."
+)
 
 
-def entry_text() -> str:
-    """Join the recipe lines in baking order."""
-    return "\n".join(LINES)
-
-
-def main() -> None:
-    """Write entry.txt under MAKEFUN_OUTPUT_DIR, else the cwd."""
-    target = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or os.getcwd())
-    target.mkdir(parents=True, exist_ok=True)
-    (target / "entry.txt").write_text(entry_text() + "\n", encoding="utf-8")
+def main():
+    out_dir = os.environ["MAKEFUN_OUTPUT_DIR"]
+    os.makedirs(out_dir, exist_ok=True)
+    text = HEAD + DOUGH + FRY + GLAZE
+    assert 950 <= len(text) <= 990, len(text)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(text)
 
 
 if __name__ == "__main__":
